@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>Viikko 4</title>
+</head>
+<style>
+    body {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-family: sans-serif;
+      line-height: 1.6;
+      background: #f5ebe7;
+      color: #6f5d57;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+
+    }
+    h1 { color: #b07d72; }
+    h2 { color: #9b7b72; }
+    pre {
+    background: #fff8f5;
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 5px solid #c89f94;
+    color: #6f5d57;
+}  </style>
+<body>
+    <h1>Week 4 Read-only Replica</h1>
+    
+<p>
+This page uses Server B local replicated database.
+</p>
+
+<p>
+Database mode: READ ONLY
+</p>
+
+<p>Visitor Counter: {{ kaynnit }}</p>
+    <p><a href="/">Week 1 homepage</a></p>
+
+<h2>Links</h2>
+<p>
+<a href=" http://193.166.24.222/week2/">
+Serve A Week 2: Python Web Application
+</a>
+<p>
+<a href=" http://195.148.23.80/viikko4/">
+Serve B Week 4 Read-only Replica
+</a>
+    
+    <h2>GitHub Repository</h2>
+<p>
+<a href="https://github.com/Linna-cloud/Linux.git">
+View Source Code on GitHub
+</a>
+
+<h2>Database Information</h2>
+
+<p>
+This website uses MariaDB as its database.
+</p>
+
+<p>
+The visitor counter is stored in a MariaDB table. Every time the page is loaded, the counter value is increased and saved to the database.
+</p>
+
+<p>
+The virtual machine was rebooted successfully. After the restart, the website was still available and the visitor counter continued from its previous value.
+</p>
+
+<h2>Server Creation</h2>
+
+<p>
+Server B was created from a snapshot of Server A in CSC cPouta.
+A new floating IP address was assigned.
+</p>
+
+<h2>Storage and Backups</h2>
+
+<ul>
+<li>Website files: /var/www/html</li>
+<li>Backup destination: /srv/backups/www</li>
+<li>Backups transferred using rsync</li>
+<li>Scheduled with cron every hour</li>
+</ul>
+
+<h2>Users and Permissions</h2>
+
+<ul>
+<li>Linux user: ubuntu</li>
+<li>Backup storage permissions: 700</li>
+<li>Database replication user: replica</li>
+<li>Database read-only user: readonly</li>
+</ul>
+
+<h2>Database Replication</h2>
+
+<p>
+Server A acts as MariaDB Master.
+Server B acts as MariaDB Replica.
+Changes to table laskuri are replicated automatically.
+</p>
+
+<h2>Test Results</h2>
+
+<ul>
+<li>Server A page accessible: PASS</li>
+<li>Server B page accessible: PASS</li>
+<li>A updates replicated to B: PASS</li>
+<li>B page does not increment counter: PASS</li>
+<li>Replication running normally: PASS</li>
+<li>Hourly backups working: PASS</li>
+<li>Restore test completed successfully: PASS</li>
+<li>B survived reboot successfully: PASS</li>
+</ul>
+
+<h2>Problem Solved</h2>
+
+<p>
+I initially configured an incorrect MASTER_HOST address for MariaDB replication.
+After correcting the private IP address, replication started successfully.
+</p>
+
+
+</body>
+</html>
