@@ -99,6 +99,7 @@ def home():
         history=history
     )
 
+
 @app.route("/health")
 def health():
 
@@ -106,6 +107,10 @@ def health():
         "COMMIT_SHA",
         "local"
     )
+
+
+def test_fail():
+    assert False
 
 
 if __name__ == "__main__":
