@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Week 5 Chat</title>
+</head>
+<body>
+
+<h1>Week 5 Chat</h1>
+
+<form method="POST">
+    <input
+        type="text"
+        name="message"
+        placeholder="Type a message"
+        required>
+
+    <button type="submit">
+        Send
+    </button>
+</form>
+
+<hr>
+
+{% for row in history %}
+
+<p>
+<b>{{ row[0] }}</b>:
+{{ row[1] }}
+</p>
+
+{% endfor %}
+
+</body>
+</html>
