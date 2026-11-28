@@ -1,0 +1,18 @@
+[Unit]
+Description=Week5 Chat
+After=network.target
+
+[Service]
+User=week5app
+Group=week5app
+
+WorkingDirectory=/home/ubuntu/week5
+
+EnvironmentFile=/etc/week5-chat.env
+
+ExecStart=/home/ubuntu/venv/bin/gunicorn app:app -b 127.0.0.1:8001
+
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
