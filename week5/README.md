@@ -9,10 +9,14 @@ Technologies:
 - MariaDB
 - GitHub Actions
 
-Application URL:
-
+URL:
 /viikko5/
 
-Health endpoint:
-
+Health:
 /viikko5/health
+
+Linux user:
+week5app
+
+Database:
+chatdb
